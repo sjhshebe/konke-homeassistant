@@ -180,7 +180,12 @@ class FakeKonkeClient:
             return
         state = device.setdefault("cache", {}).setdefault("extension", {})
         current = state.setdefault("current", {})
-        if action_name == "AdjustDownWindSpeed":
+        if action_name in ("TurnOn", "TurnOff"):
+            if "turnOnOff" in state or "turnOnOff" in current:
+                value = action_name == "TurnOn"
+                state["turnOnOff"] = value
+                current["turnOnOff"] = value
+        elif action_name == "AdjustDownWindSpeed":
             speed = max(1, int(current.get("windSpeed", state.get("windSpeed", 1))) - 1)
             state["windSpeed"] = speed
             current["windSpeed"] = speed

@@ -12,6 +12,7 @@ PLATFORMS: list[Platform] = [
     Platform.COVER,
     Platform.FAN,
     Platform.SENSOR,
+    Platform.SWITCH,
 ]
 
 AUTH_METHOD_TOKEN = "token"
