@@ -120,6 +120,19 @@ Do not paste raw captures, tokens, phone numbers, passwords, or home addresses h
     `nodeId`, `innerType`, `cateType`, `userExtension`, `isOnline`.
   - implemented by `command.py`, `api.py`, and the HA `fan` platform.
 
+### Light control panel (relay switch)
+
+- Verified on real hardware: `cateType=Light`, `innerType=light_control_panel`,
+  productId `3023` (2-gang / 3-gang Zigbee light control panels behind a Konke gateway).
+- Advertised actions: `TurnOnOff`, `TurnOn`, `TurnOff`.
+- Control endpoint: `POST /api/device/action/control`
+  - on body shape: `{"userDeviceId": <int>, "name": "TurnOn"}`
+  - off body shape: `{"userDeviceId": <int>, "name": "TurnOff"}`
+  - both returned `code=200`, `info=SUCCESS`, and the cached state flipped.
+- Cache fields observed: `turnOnOff`, `current.turnOnOff`, `current.updateTime`,
+  `isOnline`, `nodeId`, `epType` (`KONKE_ZIGBEE_CHOPIN_LIGHT_PROJECT`).
+- Implemented by `command.py`, `api.py`, and the HA `switch` platform.
+
 ## Not Yet Confirmed
 
 These items must not be exposed as Home Assistant supported features until captured,

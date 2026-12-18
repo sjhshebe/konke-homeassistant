@@ -97,6 +97,21 @@ wget -q -T 30 -t 3 https://raw.githubusercontent.com/sjhshebe/konke-homeassistan
 会创建为 HA 实体；这些分组更像控客内部设备关系说明，日常自动化应直接
 使用对应的 `climate`、`cover`、`fan` 等标准实体。
 
+### 开关 / 灯控
+
+控客继电器通道（如 Zigbee 灯控面板的每一路）会同步为 HA `switch` 实体。当前已实现：
+
+- 在线/离线状态
+- 当前通断状态（`turnOnOff`）
+- `switch.turn_on`
+- `switch.turn_off`
+- 设备注册表信息：设备名、型号、建议区域、父子设备关系
+
+已在真实硬件验证：`cateType=Light`、`innerType=light_control_panel`、productId `3023`
+（双路灯控/三路灯控，Zigbee 网关子设备），`TurnOn`/`TurnOff` 经
+`POST /api/device/action/control` 下发成功，云端缓存状态随之更新。
+不支持调光、调色温等超出 `TurnOn`/`TurnOff` 的能力。
+
 ### 空调
 
 控客空调会同步为 HA `climate` 实体。当前已实现：
